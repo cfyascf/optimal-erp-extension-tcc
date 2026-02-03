@@ -1,4 +1,4 @@
-# ⚡ Event-Driven SAP Extension Hub
+# ⚡ Event-Driven ERP Extension Hub
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![Architecture](https://img.shields.io/badge/architecture-event--driven-orange)
