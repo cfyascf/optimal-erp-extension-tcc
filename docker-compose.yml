@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # -----------------------------------------------------------
+  # FAKE ERP (Python)
+  # -----------------------------------------------------------
+  fake-erp:
+    container_name: tcc-fake-erp
+    build: ./src/fake-erp             # Where the dockerfile is
+    ports:
+      - "8000:8000"                   # External (local pc) port : Internal (container) port
+    volumes:
+      - ./sap-data:/data              # Everything saved on this folder (data) by the container will be reflected on local PC (sap-data)
+    environment:
+      - DB_PATH=/data/fake_erp.db    
+    networks:
+      - tcc-network
+
+  # -----------------------------------------------------------
+  # KAFKA + ZOOKEEPER
+  # -----------------------------------------------------------
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    container_name: tcc-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - tcc-network
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    container_name: tcc-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    networks:
+      - tcc-network
+
+  # -----------------------------------------------------------
+  # SQL SERVER (Read Model)
+  # -----------------------------------------------------------
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: tcc-sql-server
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Password123!
+    networks:
+      - tcc-network
+
+# Private network creation, creates automatic DNS
+networks:
+  tcc-network:
+    driver: bridge
