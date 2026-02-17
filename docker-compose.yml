@@ -59,6 +59,24 @@ services:
     networks:
       - tcc-network
 
+  # -----------------------------------------------------------
+  # 4. THE WORKER: SYNC AGENT (.NET)
+  # -----------------------------------------------------------
+  sync-worker:
+    profiles: ["fullstack"]
+    build: ./src/sync-worker
+    container_name: tcc-sync-worker
+    restart: always # If it crashes (ERP timeout), it restarts automatically
+    depends_on:
+      - fake-erp
+      - kafka
+    environment:
+      # Overriding appsettings.json via Environment Variables
+      - Kafka__BootstrapServers=kafka:29092
+      - Erp__Url=http://fake-erp:8000
+    networks:
+      - tcc-network
+
 # Private network creation, creates automatic DNS
 networks:
   tcc-network:
