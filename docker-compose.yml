@@ -34,7 +34,7 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - "9092:9092"
+      - "9092:29092"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -76,6 +76,43 @@ services:
       - Erp__Url=http://fake-erp:8000
     networks:
       - tcc-network
+
+ # -----------------------------------------------------------
+  # 5. BACKEND MICROSERVICE: ORDER SERVICE (.NET)
+  # -----------------------------------------------------------
+  order-service:
+    build: ./src/order-service
+    container_name: tcc-order-service
+    restart: always
+    ports:
+      - "8081:8080"
+    depends_on:
+      - sql-server
+      - kafka
+    environment:
+      # Overriding appsettings.json via Environment Variables
+      - Kafka__BootstrapServers=kafka:29092
+      - ConnectionStrings__DefaultConnection=Server=sql-server,1433;Database=OrderDb;User Id=sa;Password=Password123!;TrustServerCertificate=True;
+      # Force Development environment so Swagger UI is available
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - tcc-network
+
+# -----------------------------------------------------------
+  # 6. DOZZLE (Real-time Log Viewer)
+  # -----------------------------------------------------------
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: tcc-dozzle
+    restart: always
+    ports:
+      - "8888:8080"
+    volumes:
+      # It gives Dozzle read-only access to Docker's internal brain
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - tcc-network
+
 
 # Private network creation, creates automatic DNS
 networks:
