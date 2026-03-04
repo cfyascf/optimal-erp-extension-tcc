@@ -1,0 +1,108 @@
+<mvc:View controllerName="ui5orderapp.controller.MainView"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core">
+
+    <f:DynamicPage id="dynamicPage" class="tcc-monitor-dashboard sNoPaddingIconTabBar" headerExpanded="true" toggleHeaderOnTitleClick="true">
+        
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Monitor Product Preparation" level="H2"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <HBox wrap="Wrap" alignItems="End">
+                    
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Label text="Plant" required="true"/>
+                        <ComboBox selectedKey="skovde">
+                            <core:Item key="skovde" text="Skovde - 8956" />
+                        </ComboBox>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Label text="Work Center" required="true"/>
+                        <ComboBox selectedKey="EAB0100">
+                            <core:Item key="EAB0100" text="EAB0100" />
+                        </ComboBox>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Label text="Date Range" required="true"/>
+                        <DateRangeSelection id="dateRangeInput" displayFormat="MMM d, yyyy" width="250px" />
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginBottom">
+                        <Button text="Go" type="Emphasized" press=".onSearch" />
+                    </VBox>
+
+                </HBox>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <VBox class="sapUiNoMargin sapUiNoContentPadding sNoPaddingIconTabBar">
+                
+                <HBox class="sapUiSmallMarginBottom sapUiSmallMarginTop sapUiNoContentPadding sNoPaddingIconTabBar">
+                    <GenericTile class="sapUiTinyMarginEnd" header="Identified Problems">
+                        <TileContent>
+                            <NumericContent value="156" icon="sap-icon://message-warning" valueColor="Critical" />
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile header="Last time for Action">
+                        <TileContent>
+                            <NewsContent contentText="2026-03-04, 02:15:50" subheader="YYYY-MM-DD, hh:mm:ss" />
+                        </TileContent>
+                    </GenericTile>
+                </HBox>
+
+                <Table 
+                    id="ordersTable" 
+                    items="{/nodes}" 
+                    growing="true" 
+                    growingScrollToLoad="true" 
+                    growingThreshold="20" 
+                    updateStarted=".onUpdateStarted">
+                    
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Alarm Details" level="H3"/>
+                            <ToolbarSpacer/>
+                            <Button icon="sap-icon://action-settings" type="Transparent" tooltip="Personalization" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column><Text text="Alarm Code" /></Column>
+                        <Column demandPopin="true" minScreenWidth="Desktop"><Text text="Alarm Description" /></Column>
+                        <Column><Text text="Production Order" /></Column>
+                        <Column><Text text="Material" /></Column>
+                        <Column><Text text="Start Time" /></Column>
+                        <Column><Text text="State" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="Sap-BOM-004" /> 
+                                <Text text="Found part in BOM but missing..." wrapping="false" /> 
+                                <Text text="{orderId}" />
+                                <Text text="{material}" />
+                                <Text text="{scheduledBasicStartTime}" />
+                                <ObjectStatus text="ACTIVE" icon="sap-icon://message-warning" state="Warning" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </VBox>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

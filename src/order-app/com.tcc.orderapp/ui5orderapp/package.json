@@ -1,0 +1,32 @@
+{
+    "name": "ui5orderapp",
+    "version": "0.0.1",
+    "private": true,
+    "description": "ui5orderapp description",
+    "keywords": [
+        "ui5",
+        "openui5",
+        "sapui5"
+    ],
+    "main": "webapp/index.html",
+    "devDependencies": {
+        "@sap-ux/eslint-plugin-fiori-tools": "^0.2",
+        "@sap/ux-ui5-tooling": "1",
+        "@ui5/cli": "^4.0.46",
+        "@ui5/linter": "latest",
+        "@wdio/cli": "^9.24.0",
+        "@wdio/local-runner": "^9.24.0",
+        "@wdio/mocha-framework": "^9.24.0",
+        "@wdio/spec-reporter": "^9.24.0",
+        "wdio-ui5-service": "^3.0.8"
+    },
+    "scripts": {
+        "start": "fiori run --open index.html",
+        "build": "ui5 build --config=ui5.yaml --clean-dest --dest ../dist/ui5orderapp",
+        "ui5lint": "ui5lint",
+        "lint": "eslint ./",
+        "qunit": "fiori run --open test/unitTests.qunit.html",
+        "opa5": "fiori run --open test/opaTests.qunit.html",
+        "wdi5": "wdio run ./webapp/test/e2e/\\wdio.conf.js"
+    }
+}
