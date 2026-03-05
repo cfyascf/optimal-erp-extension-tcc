@@ -92,6 +92,24 @@ sap.ui.define([
             var aCurrentNodes = this._oModel.getProperty("/nodes");
             var aCombinedNodes = aCurrentNodes.concat(newNodes);
             this._oModel.setProperty("/nodes", aCombinedNodes);
+        }, // <--- Don't forget this comma!
+
+        // NEW: Formatter for the Row Highlight
+        formatRowHighlight: function (sMaterial) {
+            if (!sMaterial) {
+                return "None";
+            }
+
+            // Since we don't have a real database field for "Supplier/Material" yet,
+            // we will simulate it based on the material string for the prototype.
+            
+            if (sMaterial.includes("8")) {
+                return "Information"; // Blue Stripe (Pretend this is Material)
+            } else if (sMaterial.includes("9")) {
+                return "Warning";     // Orange Stripe (Pretend this is Supplier)
+            } else {
+                return "Success";     // Green Stripe (Pretend this is Both)
+            }
         }
     });
 });

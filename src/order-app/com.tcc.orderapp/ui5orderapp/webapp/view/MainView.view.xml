@@ -89,7 +89,7 @@
                     </columns>
 
                     <items>
-                        <ColumnListItem>
+                        <ColumnListItem highlight="{path: 'material', formatter: '.formatRowHighlight'}">
                             <cells>
                                 <Text text="Sap-BOM-004" /> 
                                 <Text text="Found part in BOM but missing..." wrapping="false" /> 

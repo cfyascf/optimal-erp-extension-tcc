@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Density Alarm Table - Upgraded Visibility</title>
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --table-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --row-hover: #f9fafb;
+            
+            /* High-Contrast Category Colors */
+            --color-material: #0070f2; /* SAP Standard Blue */
+            --color-supplier: #e9730c; /* SAP Standard Orange */
+            --color-both:     #8a3df5; /* SAP Standard Purple */
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .table-container {
+            background-color: var(--table-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            padding: 12px 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background-color: var(--row-hover);
+        }
+
+        /* -----------------------------------------
+           1. ROW-LEVEL HIGHLIGHTS (Left Border)
+           ----------------------------------------- */
+        tr.type-material td:first-child { border-left: 6px solid var(--color-material); }
+        tr.type-supplier td:first-child { border-left: 6px solid var(--color-supplier); }
+        tr.type-both     td:first-child { border-left: 6px solid var(--color-both); }
+
+        /* Data Stacking Utilities */
+        .primary-text {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .secondary-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            display: block;
+        }
+
+        /* -----------------------------------------
+           2. HIGH-CONTRAST ICON BADGES
+           ----------------------------------------- */
+        .tag-container { margin-top: 8px; }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .tag.material { background-color: var(--color-material); }
+        .tag.supplier { background-color: var(--color-supplier); }
+        .tag.both     { background-color: var(--color-both); }
+
+        /* Status & Urgency */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .status-dot.active { background-color: #e11d48; box-shadow: 0 0 0 3px #ffe4e6; }
+        .status-dot.resolved { background-color: #10b981; box-shadow: 0 0 0 3px #d1fae5; }
+        
+        .urgency-high {
+            color: #b91c1c;
+            font-weight: 600;
+            background-color: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40%;">Alarm Details</th>
+                    <th style="width: 20%;">Context</th>
+                    <th style="width: 25%;">Timeline</th>
+                    <th style="width: 15%;">State</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="type-material">
+                    <td>
+                        <span class="primary-text">Sap-BOM-004</span>
+                        <span class="secondary-text">Found part in BOM but missing in WorkInstructions. Configuration in CPO prevents setting Material Number.</span>
+                        <div class="tag-container"><span class="tag material">📦 Material</span></div>
+                    </td>
+                    <td>
+                        <span class="primary-text">Ord: 16395210</span>
+                        <span class="secondary-text">Mat: TP883615995</span>
+                        <span class="secondary-text">Src: CBR</span>
+                    </td>
+                    <td>
+                        <span class="primary-text">Mar 4, 2026 - 03:15</span>
+                        <span class="secondary-text urgency-high">Impact: -0 day(s) 11:51</span>
+                    </td>
+                    <td>
+                        <div class="status-badge"><span class="status-dot active"></span>ACTIVE</div>
+                    </td>
+                </tr>
+
+                <tr class="type-supplier">
+                    <td>
+                        <span class="primary-text">Sap-BOM-011</span>
+                        <span class="secondary-text">BOM entries will not be sent to SAP due to missing KolaPartType or UnitOfMeasure.</span>
+                        <div class="tag-container"><span class="tag supplier">🏭 Supplier</span></div>
+                    </td>
+                    <td>
+                        <span class="primary-text">Ord: 16395024</span>
+                        <span class="secondary-text">Mat: TP883749610</span>
+                        <span class="secondary-text">Src: SAP</span>
+                    </td>
+                    <td>
+                        <span class="primary-text">Mar 11, 2026 - 03:15</span>
+                        <span class="secondary-text">Impact: 6 day(s) 12:08</span>
+                    </td>
+                    <td>
+                        <div class="status-badge"><span class="status-dot resolved"></span>RESOLVED</div>
+                    </td>
+                </tr>
+
+                <tr class="type-both">
+                    <td>
+                        <span class="primary-text">Sap-BOM-008</span>
+                        <span class="secondary-text">Missing CustomerPartNumber and local process parts exist in BOM out of sync with Routing.</span>
+                        <div class="tag-container"><span class="tag both">📦+🏭 Both</span></div>
+                    </td>
+                    <td>
+                        <span class="primary-text">Ord: 16597244</span>
+                        <span class="secondary-text">Mat: TP909671731</span>
+                        <span class="secondary-text">Src: CBR</span>
+                    </td>
+                    <td>
+                        <span class="primary-text">Mar 5, 2026 - 03:15</span>
+                        <span class="secondary-text urgency-high">Impact: 0 day(s) 12:08</span>
+                    </td>
+                    <td>
+                        <div class="status-badge"><span class="status-dot active"></span>ACTIVE</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
